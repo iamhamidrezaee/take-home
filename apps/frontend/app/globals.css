@@ -23,22 +23,84 @@
   --color-muted: #64748b;
   --color-border: #e2e8f0;
 
+  /* Surface colors for cards, stat boxes, badges */
+  --color-surface: #f8fafc;
+  --color-surface-hover: #f1f5f9;
+  --color-skeleton: #e2e8f0;
+
   /* Status colors */
   --color-success: #22c55e;
   --color-warning: #f59e0b;
   --color-error: #ef4444;
 
+  /* Badge colors */
+  --color-badge-blue-bg: #dbeafe;
+  --color-badge-blue-text: #1d4ed8;
+  --color-badge-red-bg: #fee2e2;
+  --color-badge-red-text: #b91c1c;
+  --color-badge-teal-bg: #ccfbf1;
+  --color-badge-teal-text: #0f766e;
+  --color-badge-purple-bg: #f3e8ff;
+  --color-badge-purple-text: #7c3aed;
+  --color-badge-orange-bg: #ffedd5;
+  --color-badge-orange-text: #c2410c;
+  --color-badge-green-bg: #dcfce7;
+  --color-badge-green-text: #15803d;
+  --color-badge-indigo-bg: #e0e7ff;
+  --color-badge-indigo-text: #4338ca;
+  --color-badge-yellow-bg: #fef9c3;
+  --color-badge-yellow-text: #a16207;
+  --color-badge-gray-bg: #f3f4f6;
+  --color-badge-gray-text: #4b5563;
+
+  /* Alert/feedback colors */
+  --color-error-bg: #fef2f2;
+  --color-error-border: #fecaca;
+  --color-error-text: #dc2626;
+  --color-success-bg: #f0fdf4;
+  --color-success-border: #bbf7d0;
+  --color-success-text: #15803d;
+
   /* Spacing */
   --spacing-container: 1rem;
 }
 
-/* Dark mode support - TODO: Implement dark mode toggle */
 @media (prefers-color-scheme: dark) {
   :root {
     --color-background: #0f172a;
     --color-foreground: #f8fafc;
     --color-muted: #94a3b8;
     --color-border: #334155;
+
+    --color-surface: #1e293b;
+    --color-surface-hover: #334155;
+    --color-skeleton: #334155;
+
+    --color-badge-blue-bg: rgba(59, 130, 246, 0.2);
+    --color-badge-blue-text: #93c5fd;
+    --color-badge-red-bg: rgba(239, 68, 68, 0.2);
+    --color-badge-red-text: #fca5a5;
+    --color-badge-teal-bg: rgba(20, 184, 166, 0.2);
+    --color-badge-teal-text: #5eead4;
+    --color-badge-purple-bg: rgba(168, 85, 247, 0.2);
+    --color-badge-purple-text: #d8b4fe;
+    --color-badge-orange-bg: rgba(249, 115, 22, 0.2);
+    --color-badge-orange-text: #fdba74;
+    --color-badge-green-bg: rgba(34, 197, 94, 0.2);
+    --color-badge-green-text: #86efac;
+    --color-badge-indigo-bg: rgba(99, 102, 241, 0.2);
+    --color-badge-indigo-text: #a5b4fc;
+    --color-badge-yellow-bg: rgba(234, 179, 8, 0.2);
+    --color-badge-yellow-text: #fde047;
+    --color-badge-gray-bg: rgba(148, 163, 184, 0.15);
+    --color-badge-gray-text: #cbd5e1;
+
+    --color-error-bg: rgba(239, 68, 68, 0.1);
+    --color-error-border: rgba(239, 68, 68, 0.3);
+    --color-error-text: #fca5a5;
+    --color-success-bg: rgba(34, 197, 94, 0.1);
+    --color-success-border: rgba(34, 197, 94, 0.3);
+    --color-success-text: #86efac;
   }
 }
 
@@ -53,6 +115,36 @@ body {
     'Segoe UI',
     Roboto,
     sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    opacity 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /*
