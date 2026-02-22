@@ -73,7 +73,7 @@ export default function LoginPage() {
         <h1 className="mb-6 text-2xl font-bold">Login to Anvara</h1>
 
         {error && (
-          <div className="mb-4 rounded border border-red-200 bg-red-50 p-3 text-red-600">
+          <div className="mb-4 rounded border border-[--color-error-border] bg-[--color-error-bg] p-3 text-[--color-error-text]">
             {error}
           </div>
         )}
@@ -86,7 +86,7 @@ export default function LoginPage() {
             <select
               value={role}
               onChange={(e) => setRole(e.target.value as 'sponsor' | 'publisher')}
-              className="mt-1 w-full rounded border border-[--color-border] bg-white px-3 py-2 text-gray-900"
+              className="mt-1 w-full rounded border border-[--color-border] bg-[--color-background] px-3 py-2 text-[--color-foreground]"
             >
               <option value="sponsor">Sponsor (sponsor@example.com)</option>
               <option value="publisher">Publisher (publisher@example.com)</option>
