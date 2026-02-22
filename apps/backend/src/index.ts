@@ -5,10 +5,17 @@ import routes from './routes/index.js';
 const app: Application = express();
 const PORT = process.env.BACKEND_PORT || 4291;
 
-// Middleware
-// FIXME: CORS is configured with defaults - for production, specify allowed origins
-// TODO: Add rate limiting middleware to prevent abuse (e.g., express-rate-limit)
-app.use(cors());
+// ---------------------------------------------------------------------------
+// CORS: allow the Next.js frontend origin and forward credentials (cookies)
+// so the auth middleware can read the session cookie set by Better Auth.
+// ---------------------------------------------------------------------------
+app.use(
+  cors({
+    origin: process.env.BETTER_AUTH_URL || 'http://localhost:3847',
+    credentials: true,
+  }),
+);
+
 app.use(express.json());
 
 // Mount all API routes
@@ -19,7 +26,7 @@ app.use('/api', routes);
 // ============================================================================
 
 app.listen(PORT, () => {
-  console.log(`\n🚀 Backend server running at http://localhost:${PORT}\n`);
+  console.log(`\nBackend server running at http://localhost:${PORT}\n`);
   console.log('Available API endpoints:');
   console.log('  Auth:');
   console.log('    POST   /api/auth/login');
@@ -45,6 +52,9 @@ app.listen(PORT, () => {
   console.log('    GET    /api/dashboard/stats');
   console.log('  Health:');
   console.log('    GET    /api/health');
+  console.log('  Lead Capture:');
+  console.log('    POST   /api/newsletter/subscribe');
+  console.log('    POST   /api/quotes/request');
   console.log('');
 });
 

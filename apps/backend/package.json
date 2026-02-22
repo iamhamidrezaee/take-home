@@ -16,7 +16,7 @@
     "prisma": "prisma",
     "seed": "tsx --env-file=../../.env prisma/seed.ts",
     "start": "node dist/index.js",
-    "test": "vitest",
+    "test": "vitest --run",
     "typecheck": "tsc --noEmit"
   },
   "prettier": "@anvara/prettier-config",
@@ -33,9 +33,13 @@
     "@anvara/config": "workspace:*",
     "@anvara/eslint-config": "workspace:*",
     "@anvara/prettier-config": "workspace:*",
+    "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
+    "@types/pg": "^8.16.0",
+    "@types/supertest": "^6.0.3",
     "eslint": "^9.39.2",
     "prisma": "^7.2.0",
+    "supertest": "^7.2.2",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
     "vitest": "^4.0.17"
